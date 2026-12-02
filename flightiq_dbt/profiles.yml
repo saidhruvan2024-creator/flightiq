@@ -1,0 +1,9 @@
+# Kept in the repo on purpose: DuckDB is a local file, so there are no secrets here.
+# Run dbt from this folder (flightiq_dbt/) so the relative paths resolve.
+flightiq:
+  target: dev
+  outputs:
+    dev:
+      type: duckdb
+      path: ../data/flightiq.duckdb
+      threads: 4

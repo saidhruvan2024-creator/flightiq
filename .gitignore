@@ -1,0 +1,21 @@
+# data and warehouse files stay local
+data/
+*.duckdb
+*.duckdb.wal
+
+# python
+.venv/
+venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+
+# dbt
+flightiq_dbt/target/
+flightiq_dbt/dbt_packages/
+flightiq_dbt/logs/
+logs/
+
+# secrets
+.env
+flightiq_dbt/.user.yml

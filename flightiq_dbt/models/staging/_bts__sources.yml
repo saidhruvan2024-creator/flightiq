@@ -1,0 +1,21 @@
+version: 2
+
+sources:
+  - name: bts
+    description: Raw BTS on-time performance files, landed as text-only Parquet by ingestion/download_bts.py
+    meta:
+      external_location: "read_parquet('../data/raw/{name}/*/*/*.parquet', hive_partitioning = false)"
+    tables:
+      - name: flights
+        description: One row per scheduled flight leg, exactly as BTS published it (all columns are text).
+        columns:
+          - name: FlightDate
+            data_tests:
+              - not_null
+          - name: Reporting_Airline
+            data_tests:
+              - not_null
+          - name: _file_sha256
+            description: Hash of the zip this row came from, for lineage back to data/raw/manifest.csv
+            data_tests:
+              - not_null
